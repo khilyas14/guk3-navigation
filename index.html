@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Навигация по 3 корпусу РУТ (МИИТ) — ГУК-3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1B365D;
+      --blue: #0072CE;
+      --black: #101820;
+      --bg: #F5F7FA;
+      --white: #FFFFFF;
+      --border: #DDE3EA;
+      --muted: #5C6B7A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Golos Text', Arial, sans-serif;
+      color: var(--black);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 10px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-logo { width: 40px; height: 40px; flex-shrink: 0; display: block; }
+    .brand-title { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .header-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #EEF3F8;
+      padding: 6px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: #EEF3F8; }
+    .btn-blue { background: var(--blue); color: var(--white); border-color: var(--blue); }
+    .btn-blue:hover { background: #005CA8; }
+
+    .hero { background: var(--navy); color: var(--white); padding: 32px 0 36px; }
+    .hero h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    .hero p { font-size: 15px; color: #D5E0EC; max-width: 700px; margin-bottom: 20px; }
+
+    .search-box { position: relative; max-width: 560px; }
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 44px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--black);
+      background: var(--white);
+      outline: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      display: none;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(16, 24, 32, 0.16);
+      max-height: 280px;
+      overflow-y: auto;
+      display: none;
+      z-index: 50;
+    }
+
+    .search-results.open { display: block; }
+
+    .search-item {
+      padding: 11px 16px;
+      border-bottom: 1px solid #F0F3F7;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: #F5F8FC; }
+    .search-item-title { font-weight: 600; color: var(--navy); font-size: 14px; }
+    .search-item-sub { font-size: 12px; color: var(--muted); }
+    .search-badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: #E8F1FA;
+      color: var(--blue);
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .search-empty { padding: 16px; text-align: center; font-size: 14px; color: var(--muted); }
+
+    .main-content { padding: 22px 0 48px; }
+
+    .key-banner {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid #E65100;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .key-banner-left { display: flex; align-items: center; gap: 12px; }
+    .key-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #FFF3E0;
+      color: #E65100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .key-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .key-desc { font-size: 13px; color: var(--muted); }
+
+    .floor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .floor-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .floor-tab {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .floor-tab:hover { border-color: var(--blue); }
+    .floor-tab.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .floor-status { font-size: 13px; color: var(--muted); }
+
+    .content-grid { display: grid; grid-template-columns: 1fr 360px; gap: 20px; align-items: start; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFBFD;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .map-toolbar-title { font-size: 14px; font-weight: 600; color: var(--navy); }
+    .zoom-controls { display: flex; gap: 6px; }
+    .zoom-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zoom-btn:hover { background: #EEF3F8; }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      height: 560px;
+      background: #EEF2F7;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+    .map-stage:active { cursor: grabbing; }
+    .map-viewport { width: 100%; height: 100%; transform-origin: 0 0; }
+    .map-viewport svg { width: 100%; height: 100%; display: block; }
+
+    @keyframes pulseHighlight {
+      0%, 100% { fill: #FFCCBC; stroke: #D84315; stroke-width: 3.5; }
+      50%      { fill: #FF7043; stroke: #BF360C; stroke-width: 4.5; }
+    }
+
+    .wall-outer { fill: #FFFFFF; stroke: #101820; stroke-width: 3.5; }
+    .corridor { fill: #F8FAFC; stroke: #101820; stroke-width: 1.5; }
+
+    .stairs-area {
+      fill: #FFF6CC;
+      stroke: #101820;
+      stroke-width: 1.8;
+      cursor: pointer;
+      transition: fill 0.15s;
+    }
+    .stairs-area:hover { fill: #FFEC99; }
+
+    /* Лестница 3: ровное постоянное свечение без мигания */
+    .stairs-area.key-stairs {
+      fill: #FFE0B2;
+      stroke: #E65100;
+      stroke-width: 2.8;
+      filter: drop-shadow(0 0 6px rgba(230, 81, 0, 0.55));
+    }
+
+    /* Мигание только при выборе/нажатии */
+    .stairs-area.selected-stairs {
+      animation: pulseHighlight 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px rgba(216, 67, 21, 0.65));
+    }
+
+    /* Лифты: контрастный зелёный цвет */
+    .lift-area { fill: #C8E6C9; stroke: #2E7D32; stroke-width: 2; }
+    .lift-label {
+      font-family: 'Golos Text', Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      fill: #1B5E20;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .room-poly { stroke: #101820; stroke-width: 1.8; cursor: pointer; transition: fill 0.15s, stroke 0.15s; }
+    .room-poly:hover { stroke: #D84315; stroke-width: 2.8; }
+    .room-poly.selected { animation: pulseHighlight 1.8s ease-in-out infinite; }
+
+    .room-label {
+      font-family: 'Golos Text', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--black);
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .stairs-label {
+      font-family: 'Golos Text', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      fill: #2B1D00;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .stairs-sub {
+      font-family: 'Golos Text', Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      fill: #BF360C;
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .route-line {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 10 6;
+      animation: routeFlow 1.2s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes routeFlow { to { stroke-dashoffset: -32; } }
+    .route-point-start { fill: #2E7D32; stroke: #FFFFFF; stroke-width: 2.5; pointer-events: none; }
+    .route-point-end   { fill: #D84315; stroke: #FFFFFF; stroke-width: 2.5; pointer-events: none; }
+
+    .side-col { display: flex; flex-direction: column; gap: 16px; }
+    .panel-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .panel-title { font-size: 17px; font-weight: 700; color: var(--navy); }
+
+    .chip {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #E8F1FA;
+      color: var(--navy);
+      width: fit-content;
+    }
+
+    .empty-note { padding: 12px 14px; border-radius: 10px; background: var(--bg); font-size: 13px; color: var(--muted); }
+    .field-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--navy); }
+    .form-select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--white);
+      outline: none;
+    }
+    .form-select:focus { border-color: var(--blue); }
+
+    .route-summary {
+      background: #F0F6FC;
+      border: 1px solid #C6DDF5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .route-meta { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .route-times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .route-times.single { grid-template-columns: 1fr; }
+
+    .time-box {
+      background: var(--white);
+      border: 1px solid #D3E4F7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .time-box-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .time-box-val { font-size: 14px; font-weight: 700; color: var(--blue); }
+    .time-note { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .route-steps { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--black); }
+    .route-steps li { display: flex; gap: 8px; align-items: flex-start; }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .route-actions-row { display: flex; gap: 8px; }
+
+    .bottom-section { margin-top: 20px; }
+    .legend-card { padding: 16px 20px; }
+    .legend-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .legend-grid { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(16, 24, 32, 0.18); }
+
+    .site-footer { border-top: 1px solid var(--border); background: var(--white); padding: 20px 0; font-size: 13px; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+    @media (max-width: 960px) {
+      .hero h1 { font-size: 22px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .map-stage { height: 420px; }
+      .header-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Точная векторная эмблема РУТ (МИИТ) -->
+        <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="РУТ (МИИТ)">
+          <g fill="#1E3557">
+            <path d="M 2 4 H 8 L 28 18 L 24 23.7 L 2 8.3 Z"/>
+            <path d="M 20.8 4 H 33 L 93 46 V 54.6 Z"/>
+            <path d="M 2 17.5 L 38 42.7 L 2 94.1 V 81.9 L 28.2 44.4 L 2 26.1 Z"/>
+            <path d="M 11 97 L 32 67 L 37.7 71 L 19.6 97 Z"/>
+            <path d="M 28 97 L 55 58.4 L 93 85 V 93.6 L 56.7 68.2 L 36.6 97 Z"/>
+            <path d="M 81 56.6 L 93 65 V 73.5 L 77 62.3 Z"/>
+          </g>
+        </svg>
+        <div>
+          <div class="brand-title">Российский университет транспорта</div>
+          <div class="brand-sub">Навигация по корпусу ГУК-3 · ИЭФ</div>
+        </div>
+      </div>
+
+      <span class="header-badge">Этажи 2–6 · ГУК-3</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Навигация по 3 корпусу РУТ (МИИТ)</h1>
+      <p>Выберите этаж (2–6), найдите нужную аудиторию и постройте маршрут от ближайшей лестницы или вахты с ключами.</p>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Поиск аудитории (3515, 3401, 3602-1), «туалет» или «вахта»..." autocomplete="off" />
+        <button id="searchClear" class="search-clear" title="Очистить">×</button>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="key-banner">
+        <div class="key-banner-left">
+          <div class="key-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7.5" cy="15.5" r="5.5"/>
+              <path d="m21 2-9.6 9.6"/>
+              <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="key-title">Вахта с ключами — 1 этаж, рядом с Лестницей 3</div>
+            <div class="key-desc">Чтобы получить или сдать ключ, воспользуйтесь Лестницей 3 или Лифтом 2 (правое крыло) до 1 этажа.</div>
+          </div>
+        </div>
+        <button id="showKeyStairsBtn" class="btn">Показать Лестницу 3</button>
+      </div>
+
+      <div class="floor-bar">
+        <div id="floorTabs" class="floor-tabs"></div>
+        <div id="floorStatus" class="floor-status"></div>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <div class="map-toolbar">
+            <span id="mapTitle" class="map-toolbar-title">Схема 3 этажа</span>
+            <div class="zoom-controls">
+              <button class="zoom-btn" id="zoomInBtn" title="Увеличить">+</button>
+              <button class="zoom-btn" id="zoomOutBtn" title="Уменьшить">−</button>
+              <button class="zoom-btn" id="resetViewBtn" title="Сбросить масштаб" style="font-size:13px;">⌖</button>
+            </div>
+          </div>
+          <div id="mapStage" class="map-stage">
+            <div id="mapViewport" class="map-viewport"></div>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <section class="card">
+            <div class="panel-body">
+              <div class="panel-title">Построение маршрута</div>
+
+              <div class="form-group">
+                <label for="routeModeSelect">Тип маршрута</label>
+                <select id="routeModeSelect" class="form-select">
+                  <option value="stairs_to_room">От лестницы → до аудитории</option>
+                  <option value="key_to_room">От вахты (1 эт.) → до аудитории</option>
+                  <option value="room_to_key">От аудитории → до вахты (1 эт.)</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="stairsSelectGroup">
+                <label for="routeStairsSelect">Стартовая лестница на этаже</label>
+                <select id="routeStairsSelect" class="form-select"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="routeRoomSelect">Аудитория на этаже</label>
+                <select id="routeRoomSelect" class="form-select"></select>
+              </div>
+
+              <div class="route-actions-row">
+                <button id="buildRouteBtn" class="btn btn-blue" style="flex:1;">Построить маршрут</button>
+                <button id="clearRouteBtn" class="btn">Сброс</button>
+              </div>
+
+              <div id="routeOutput"></div>
+            </div>
+          </section>
+
+          <aside class="card">
+            <div class="panel-body">
+              <div id="panelTitle" class="panel-title">Выберите помещение</div>
+              <div id="panelContent"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="bottom-section">
+        <div class="card legend-card">
+          <div class="legend-title">Обозначения на схеме</div>
+          <div id="legendGrid" class="legend-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>РУТ (МИИТ) · Институт экономики и финансов (ГУК-3)</span>
+      <span>ул. Новосущёвская, д. 22, стр. 2 · Этажи 2–6 · Вахта с ключами: 1 этаж у Лестницы 3</span>
+    </div>
+  </footer>
+
+  <script>
+    const FLOORS = [2, 3, 4, 5, 6];
+
+    const ROOM_TYPES = {
+      unknown:    { label: 'Не обозначено', color: '#E9EEF4' },
+      auditorium: { label: 'Аудитория',     color: '#D8ECFC' },
+      restroom:   { label: 'Санузел (WC)',  color: '#DFE4E6' }
+    };
+
+    const TEMPLATE_2_5 = {
+      viewBox: '0 0 960 660',
+      outerPath: 'M 60 70 H 250 V 450 H 630 V 70 H 820 V 590 H 60 Z',
+      corridors: [
+        { x: 165, y: 150, w: 35, h: 335 },
+        { x: 165, y: 455, w: 500, h: 35 },
+        { x: 635, y: 70,  w: 35, h: 420 }
+      ],
+      stairs: [
+        { id: 'S1', x: 60,  y: 150, w: 60, h: 70, label: 'Лестница 1', seg: 'left',   door: [182, 185] },
+        { id: 'S2', x: 300, y: 500, w: 60, h: 90, label: 'Лестница 2', seg: 'bottom', door: [330, 472] },
+        { id: 'S3', x: 630, y: 260, w: 60, h: 75, label: 'Лестница 3', sub: 'Вахта (1 эт.)', isKeyStairs: true, seg: 'right', door: [652, 297] },
+        { id: 'S4', x: 630, y: 70,  w: 65, h: 80, label: 'Лестница 4', seg: 'right',  door: [652, 110] }
+      ],
+      lifts: [
+        { id: 'LIFT1', x: 60,  y: 535, w: 52, h: 55, label: 'Лифт 1' },
+        { id: 'LIFT2', x: 775, y: 265, w: 45, h: 70, label: 'Лифт 2' }
+      ],
+      rooms: [
+        { id: 'L_TOP', x: 60,  y: 70,  w: 190, h: 80, seg: 'left', door: [182, 150] },
+        { id: 'L1', x: 60,  y: 220, w: 105, h: 65, seg: 'left',   door: [182, 252] },
+        { id: 'L2', x: 60,  y: 285, w: 105, h: 65, seg: 'left',   door: [182, 317] },
+        { id: 'L3', x: 60,  y: 350, w: 105, h: 65, seg: 'left',   door: [182, 382] },
+        { id: 'L4', x: 60,  y: 415, w: 105, h: 75, seg: 'left',   door: [182, 452] },
+        { id: 'L5', x: 112, y: 490, w: 68,  h: 100, seg: 'bottom', door: [182, 472] },
+        { id: 'L6', x: 200, y: 150, w: 50,  h: 95,  seg: 'left', door: [182, 197] },
+        { id: 'L7', x: 200, y: 245, w: 50,  h: 100, seg: 'left', door: [182, 295] },
+        { id: 'L8', x: 200, y: 345, w: 50,  h: 105, seg: 'left', door: [182, 397] },
+        { id: 'C1', x: 180, y: 490, w: 60,  h: 100, seg: 'bottom', door: [210, 472] },
+        { id: 'C2', x: 240, y: 490, w: 60,  h: 100, seg: 'bottom', door: [270, 472] },
+        { id: 'C3', x: 360, y: 490, w: 65,  h: 100, seg: 'bottom', door: [392, 472] },
+        { id: 'C4', x: 425, y: 490, w: 65,  h: 100, seg: 'bottom', door: [457, 472] },
+        { id: 'C5', x: 490, y: 490, w: 65,  h: 100, seg: 'bottom', door: [522, 472] },
+        { id: 'C6', x: 555, y: 490, w: 75,  h: 100, seg: 'bottom', door: [592, 472] },
+        { id: 'C7', x: 630, y: 490, w: 95,  h: 100, seg: 'bottom', door: [652, 472] },
+        { id: 'C8', x: 725, y: 490, w: 95,  h: 100, seg: 'bottom', door: [652, 472] },
+        { id: 'R1', x: 695, y: 70,  w: 125, h: 80, seg: 'right', door: [652, 110] },
+        { id: 'R2', x: 670, y: 150, w: 150, h: 60, seg: 'right', door: [652, 180] },
+        { id: 'R3', x: 670, y: 210, w: 150, h: 55, seg: 'right', door: [652, 237] },
+        { id: 'R4', x: 690, y: 265, w: 85,  h: 70, seg: 'right', door: [652, 300] },
+        { id: 'R5', x: 670, y: 335, w: 150, h: 75, seg: 'right', door: [652, 372] },
+        { id: 'R6', x: 670, y: 410, w: 150, h: 80, seg: 'right', door: [652, 450] }
+      ]
+    };
+
+    const TEMPLATE_6 = {
+      viewBox: '0 0 860 640',
+      outerPath: 'M 80 70 H 720 V 420 H 330 V 570 H 80 Z',
+      corridors: [
+        { x: 235, y: 70,  w: 55,  h: 350 },
+        { x: 235, y: 265, w: 365, h: 155 }
+      ],
+      stairs: [
+        { id: 'S1', x: 235, y: 455, w: 95, h: 115, label: 'Лестница 1', seg: 'vert', door: [262, 455] }
+      ],
+      lifts: [],
+      rooms: [
+        { id: 'F6_TOP', x: 80,  y: 70,  w: 155, h: 115, seg: 'vert',  door: [262, 127] },
+        { id: 'F6_2',   x: 80,  y: 185, w: 155, h: 90,  seg: 'vert',  door: [262, 230] },
+        { id: 'F6_3',   x: 80,  y: 275, w: 155, h: 110, seg: 'vert',  door: [262, 330] },
+        { id: 'F6_4',   x: 80,  y: 385, w: 155, h: 85,  seg: 'vert',  door: [262, 420] },
+        { id: 'F6_5',   x: 80,  y: 470, w: 75,  h: 100, seg: 'vert',  door: [262, 455] },
+        { id: 'F6_6',   x: 155, y: 470, w: 80,  h: 100, seg: 'vert',  door: [262, 455] },
+        { id: 'F6_7',   x: 290, y: 70,  w: 110, h: 195, seg: 'horiz', door: [345, 340] },
+        { id: 'F6_8',   x: 400, y: 70,  w: 110, h: 195, seg: 'horiz', door: [455, 340] },
+        { id: 'F6_9',   x: 510, y: 70,  w: 90,  h: 195, seg: 'horiz', door: [555, 340] },
+        { id: 'F6_10',  x: 600, y: 70,  w: 120, h: 195, seg: 'horiz', door: [600, 300] },
+        { id: 'F6_11',  x: 600, y: 265, w: 120, h: 155, seg: 'horiz', door: [600, 340] }
+      ]
+    };
+
+    const PRESET_ROOMS = {
+      6: {
+        F6_11:  { roomNumber: '3607',   type: 'auditorium' },
+        F6_10:  { roomNumber: '3606',   type: 'auditorium' },
+        F6_9:   { roomNumber: '3605',   type: 'auditorium' },
+        F6_8:   { roomNumber: '3604',   type: 'auditorium' },
+        F6_7:   { roomNumber: '3603',   type: 'auditorium' },
+        F6_TOP: { roomNumber: '3602-3', name: 'Большая аудитория', type: 'auditorium' },
+        F6_2:   { roomNumber: '3602-2', type: 'auditorium' },
+        F6_3:   { roomNumber: '3602-1', type: 'auditorium' },
+        F6_4:   { roomNumber: '3601',   type: 'auditorium' }
+      },
+      5: {
+        R4:    { roomNumber: '3515', type: 'auditorium' },
+        R5:    { roomNumber: '3514', type: 'auditorium' },
+        R6:    { roomNumber: '3513', type: 'auditorium' },
+        C8:    { roomNumber: '3512', type: 'auditorium' },
+        C7:    { roomNumber: '3511', type: 'auditorium' },
+        C6:    { roomNumber: '3510', type: 'auditorium' },
+        C5:    { roomNumber: '3509', type: 'auditorium' },
+        C4:    { roomNumber: '3508', type: 'auditorium' },
+        C3:    { roomNumber: '3507', type: 'auditorium' },
+        L_TOP: { roomNumber: '3506', name: 'Большая аудитория', type: 'auditorium' },
+        C2:    { name: 'Санузел', type: 'restroom', note: 'Туалет, слева от Лестницы 2' },
+        C1:    { roomNumber: '3505', type: 'auditorium' },
+        L5:    { roomNumber: '3504', type: 'auditorium' },
+        L3:    { roomNumber: '3503', type: 'auditorium' },
+        L2:    { roomNumber: '3502', type: 'auditorium' },
+        L1:    { roomNumber: '3501', type: 'auditorium' }
+      },
+      4: {
+        R1: { roomNumber: '3416', type: 'auditorium' },
+        R2: { roomNumber: '3415', type: 'auditorium' },
+        R3: { roomNumber: '3414', type: 'auditorium' },
+        R4: { roomNumber: '3413', type: 'auditorium' },
+        R5: { roomNumber: '3412', type: 'auditorium' },
+        R6: { roomNumber: '3411', type: 'auditorium' },
+        C8: { roomNumber: '3410', type: 'auditorium' },
+        C7: { roomNumber: '3409', type: 'auditorium' },
+        C6: { roomNumber: '3408', type: 'auditorium' },
+        C5: { roomNumber: '3407', type: 'auditorium' },
+        C4: { roomNumber: '3406', type: 'auditorium' },
+        C3: { roomNumber: '3405', type: 'auditorium' },
+        C2: { name: 'Санузел', type: 'restroom', note: 'Туалет, слева от Лестницы 2' },
+        C1: { roomNumber: '3404', type: 'auditorium' },
+        L5: { roomNumber: '3403', type: 'auditorium' },
+        L4: { roomNumber: '3402', type: 'auditorium' },
+        L3: { roomNumber: '3401', type: 'auditorium' }
+      },
+      3: {
+        L_TOP: { roomNumber: '3303', name: 'Большая аудитория', type: 'auditorium' },
+        R4:    { roomNumber: '3315', type: 'auditorium' },
+        R5:    { roomNumber: '3314', type: 'auditorium' },
+        R6:    { roomNumber: '3313', type: 'auditorium' },
+        C8:    { roomNumber: '3312', type: 'auditorium' },
+        C7:    { roomNumber: '3311', type: 'auditorium' },
+        C6:    { roomNumber: '3310', type: 'auditorium' },
+        C5:    { roomNumber: '3309', type: 'auditorium' },
+        C4:    { roomNumber: '3308', type: 'auditorium' },
+        C3:    { roomNumber: '3307', type: 'auditorium' },
+        C2:    { name: 'Санузел', type: 'restroom', note: 'Туалет, слева от Лестницы 2' },
+        C1:    { roomNumber: '3306', type: 'auditorium' },
+        L5:    { roomNumber: '3305', type: 'auditorium' },
+        L4:    { roomNumber: '3304', type: 'auditorium' },
+        L3:    { roomNumber: '3302', type: 'auditorium' },
+        L2:    { roomNumber: '3301', type: 'auditorium' }
+      },
+      2: {
+        R4: { roomNumber: '3215', type: 'auditorium' },
+        R5: { roomNumber: '3214', type: 'auditorium' },
+        R6: { roomNumber: '3213', type: 'auditorium' },
+        C8: { roomNumber: '3212', type: 'auditorium' },
+        C7: { roomNumber: '3211', type: 'auditorium' },
+        C6: { roomNumber: '3210', type: 'auditorium' },
+        C5: { roomNumber: '3209', type: 'auditorium' },
+        C4: { roomNumber: '3208', type: 'auditorium' },
+        C3: { roomNumber: '3207', type: 'auditorium' },
+        C2: { name: 'Санузел', type: 'restroom', note: 'Туалет, слева от Лестницы 2' },
+        C1: { roomNumber: '3206', type: 'auditorium' },
+        L5: { roomNumber: '3205', type: 'auditorium' },
+        L4: { roomNumber: '3204', type: 'auditorium' },
+        L3: { roomNumber: '3203', type: 'auditorium' },
+        L2: { roomNumber: '3202', type: 'auditorium' },
+        L1: { roomNumber: '3201', type: 'auditorium' }
+      }
+    };
+
+    function buildRoomsData() {
+      const db = {};
+      FLOORS.forEach(floor => {
+        const tpl = floor === 6 ? TEMPLATE_6 : TEMPLATE_2_5;
+        const presetFloor = PRESET_ROOMS[floor] || {};
+        db[floor] = {};
+        tpl.rooms.forEach(r => {
+          const fullId = `f${floor}_${r.id}`;
+          const preset = presetFloor[r.id] || {};
+          db[floor][fullId] = {
+            id: fullId,
+            geomId: r.id,
+            floor,
+            roomNumber: preset.roomNumber || null,
+            name: preset.name || null,
+            type: preset.type || 'unknown',
+            note: preset.note || ''
+          };
+        });
+      });
+      return db;
+    }
+
+    const state = {
+      floor: 3,
+      selectedRoomId: null,
+      selectedStairs: null,
+      rooms: buildRoomsData(),
+      activeRoute: null,
+      transform: { x: 0, y: 0, scale: 1 }
+    };
+
+    const floorTabsEl       = document.getElementById('floorTabs');
+    const floorStatusEl     = document.getElementById('floorStatus');
+    const mapTitleEl        = document.getElementById('mapTitle');
+    const mapStageEl        = document.getElementById('mapStage');
+    const mapViewportEl     = document.getElementById('mapViewport');
+    const panelTitleEl      = document.getElementById('panelTitle');
+    const panelContentEl    = document.getElementById('panelContent');
+    const legendGridEl      = document.getElementById('legendGrid');
+    const searchInputEl     = document.getElementById('searchInput');
+    const searchClearEl     = document.getElementById('searchClear');
+    const searchResultsEl   = document.getElementById('searchResults');
+    const showKeyStairsBtn  = document.getElementById('showKeyStairsBtn');
+
+    const routeModeSelect   = document.getElementById('routeModeSelect');
+    const stairsSelectGroup = document.getElementById('stairsSelectGroup');
+    const routeStairsSelect = document.getElementById('routeStairsSelect');
+    const routeRoomSelect   = document.getElementById('routeRoomSelect');
+    const buildRouteBtn     = document.getElementById('buildRouteBtn');
+    const clearRouteBtn     = document.getElementById('clearRouteBtn');
+    const routeOutputEl     = document.getElementById('routeOutput');
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function getTemplate(floor) { return floor === 6 ? TEMPLATE_6 : TEMPLATE_2_5; }
+
+    function renderLegend() {
+      legendGridEl.innerHTML = Object.values(ROOM_TYPES).map(t => `
+        <div class="legend-item">
+          <span class="legend-dot" style="background:${t.color}"></span>
+          <span>${t.label}</span>
+        </div>
+      `).join('') + `
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#FF9E80;border:2px solid #D84315;"></span>
+          <span>Выбранный объект (мигает)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#FFF6CC"></span>
+          <span>Лестницы</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#FFE0B2;border:2px solid #E65100;box-shadow:0 0 5px rgba(230,81,0,0.55);"></span>
+          <span>Лестница 3 (вахта на 1 эт.)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#C8E6C9;border:2px solid #2E7D32;"></span>
+          <span>Лифт</span>
+        </div>
+      `;
+    }
+
+    function renderRouteControls() {
+      const tpl = getTemplate(state.floor);
+      const mode = routeModeSelect.value;
+      stairsSelectGroup.style.display = mode === 'stairs_to_room' ? 'flex' : 'none';
+
+      const prevStairs = routeStairsSelect.value;
+      routeStairsSelect.innerHTML = tpl.stairs.map(s =>
+        `<option value="${s.id}">${s.label}${s.isKeyStairs ? ' (вахта на 1 эт.)' : ''}</option>`
+      ).join('');
+      if (tpl.stairs.some(s => s.id === prevStairs)) routeStairsSelect.value = prevStairs;
+
+      const floorRooms = Object.values(state.rooms[state.floor])
+        .filter(r => r.roomNumber || r.name)
+        .sort((a, b) => (a.roomNumber || a.name || '').localeCompare(b.roomNumber || b.name || '', 'ru', { numeric: true }));
+
+      const prevRoom = routeRoomSelect.value;
+      routeRoomSelect.innerHTML = floorRooms.length
+        ? floorRooms.map(r => {
+            const label = r.roomNumber
+              ? `Ауд. ${r.roomNumber}${r.name ? ' · ' + r.name : ''}`
+              : r.name;
+            return `<option value="${r.id}">${escapeHtml(label)}</option>`;
+          }).join('')
+        : `<option value="">Нет заполненных помещений</option>`;
+
+      if (state.selectedRoomId && floorRooms.some(r => r.id === state.selectedRoomId)) {
+        routeRoomSelect.value = state.selectedRoomId;
+      } else if (floorRooms.some(r => r.id === prevRoom)) {
+        routeRoomSelect.value = prevRoom;
+      }
+    }
+
+    function computeCorridorPath(floor, startObj, endObj) {
+      const p1 = startObj.door, p2 = endObj.door, pts = [p1];
+      if (floor === 6) {
+        if (startObj.seg !== endObj.seg) pts.push([262, 340]);
+      } else {
+        const cLeft = [182, 472], cRight = [652, 472];
+        const s1 = startObj.seg, s2 = endObj.seg;
+        if ((s1 === 'left' && s2 === 'bottom') || (s1 === 'bottom' && s2 === 'left')) pts.push(cLeft);
+        else if ((s1 === 'bottom' && s2 === 'right') || (s1 === 'right' && s2 === 'bottom')) pts.push(cRight);
+        else if (s1 === 'left' && s2 === 'right') pts.push(cLeft, cRight);
+        else if (s1 === 'right' && s2 === 'left') pts.push(cRight, cLeft);
+      }
+      pts.push(p2);
+      return pts.filter((pt, idx) => idx === 0 || pt[0] !== pts[idx - 1][0] || pt[1] !== pts[idx - 1][1]);
+    }
+
+    function calcPathPixels(pts) {
+      let total = 0;
+      for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      return total;
+    }
+
+    function formatTime(seconds) {
+      const s = Math.max(15, Math.round(seconds / 5) * 5);
+      const mins = Math.floor(s / 60), rem = s % 60;
+      if (mins === 0) return `~ ${rem} сек`;
+      if (rem === 0) return `~ ${mins} мин`;
+      return `~ ${mins} мин ${rem} сек`;
+    }
+
+    function buildTurnSteps(floor, fromSeg, toSeg, fromLabel, toLabel) {
+      const steps = [];
+      if (floor === 6) {
+        if (fromSeg === toSeg) steps.push(`От «${fromLabel}» идите прямо по коридору до «${toLabel}».`);
+        else if (fromSeg === 'vert' && toSeg === 'horiz') steps.push(`От «${fromLabel}» идите по коридору до поворота в правое крыло, затем поверните и дойдите до «${toLabel}».`);
+        else steps.push(`От «${fromLabel}» выйдите в центральный коридор, поверните в левый пролёт и идите до «${toLabel}».`);
+        return steps;
+      }
+
+      if (fromSeg === toSeg) {
+        steps.push(`От «${fromLabel}» идите прямо по коридору крыла до «${toLabel}».`);
+      } else if (fromSeg === 'right' && toSeg === 'bottom') {
+        steps.push(`От «${fromLabel}» идите по коридору правого крыла до угла и поверните направо в центральный коридор.`);
+        steps.push(`Пройдите по центральному коридору до «${toLabel}».`);
+      } else if (fromSeg === 'right' && toSeg === 'left') {
+        steps.push(`От «${fromLabel}» идите по правому крылу до угла и поверните направо в центральный коридор.`);
+        steps.push(`Пройдите весь центральный коридор до конца, поверните направо в левое крыло и идите до «${toLabel}».`);
+      } else if (fromSeg === 'bottom' && toSeg === 'right') {
+        steps.push(`От «${fromLabel}» идите по центральному коридору в сторону правого крыла, на углу поверните налево.`);
+        steps.push(`Пройдите по правому крылу до «${toLabel}».`);
+      } else if (fromSeg === 'bottom' && toSeg === 'left') {
+        steps.push(`От «${fromLabel}» идите по центральному коридору в сторону левого крыла, на углу поверните направо.`);
+        steps.push(`Пройдите по левому крылу до «${toLabel}».`);
+      } else if (fromSeg === 'left' && toSeg === 'bottom') {
+        steps.push(`От «${fromLabel}» идите по левому крылу до угла и поверните налево в центральный коридор.`);
+        steps.push(`Пройдите по центральному коридору до «${toLabel}».`);
+      } else if (fromSeg === 'left' && toSeg === 'right') {
+        steps.push(`От «${fromLabel}» идите по левому крылу до угла и поверните налево в центральный коридор.`);
+        steps.push(`Пройдите центральный коридор до правого крыла, поверните налево и дойдите до «${toLabel}».`);
+      }
+      return steps;
+    }
+
+    function buildRoute() {
+      const mode = routeModeSelect.value;
+      const roomId = routeRoomSelect.value;
+      if (!roomId) return;
+
+      const roomData = state.rooms[state.floor][roomId];
+      const tpl = getTemplate(state.floor);
+      const roomGeom = tpl.rooms.find(r => r.id === roomData.geomId);
+      if (!roomGeom) return;
+
+      const roomTitle = roomData.roomNumber ? `Ауд. ${roomData.roomNumber}` : (roomData.name || 'Помещение');
+      const roomCenter = [roomGeom.x + roomGeom.w / 2, roomGeom.y + roomGeom.h / 2];
+
+      let stairsGeom = mode === 'stairs_to_room'
+        ? (tpl.stairs.find(s => s.id === routeStairsSelect.value) || tpl.stairs[0])
+        : (state.floor === 6 ? tpl.stairs[0] : tpl.stairs.find(s => s.isKeyStairs));
+
+      const stairsCenter = [stairsGeom.x + stairsGeom.w / 2, stairsGeom.y + stairsGeom.h / 2];
+
+      let corridorPts, fullPts, routeTitle = '';
+      const steps = [];
+
+      if (mode === 'stairs_to_room') {
+        corridorPts = computeCorridorPath(state.floor, stairsGeom, roomGeom);
+        fullPts = [stairsCenter, ...corridorPts, roomCenter];
+        routeTitle = `${stairsGeom.label} → ${roomTitle}`;
+        steps.push(...buildTurnSteps(state.floor, stairsGeom.seg, roomGeom.seg, stairsGeom.label, roomTitle));
+      } else if (mode === 'key_to_room') {
+        corridorPts = computeCorridorPath(state.floor, stairsGeom, roomGeom);
+        fullPts = [stairsCenter, ...corridorPts, roomCenter];
+        routeTitle = `Вахта (1 эт.) → ${roomTitle}`;
+        steps.push(state.floor === 6
+          ? 'От вахты (1 эт., у Лестницы 3) поднимитесь по Лестнице 3 или на Лифте 2 до 5 этажа, перейдите к Лестнице 1 и поднимитесь на 6 этаж.'
+          : `От вахты (1 эт., у Лестницы 3) поднимитесь по Лестнице 3 или на Лифте 2 на ${state.floor} этаж.`);
+        steps.push(...buildTurnSteps(state.floor, stairsGeom.seg, roomGeom.seg, stairsGeom.label, roomTitle));
+      } else {
+        corridorPts = computeCorridorPath(state.floor, roomGeom, stairsGeom);
+        fullPts = [roomCenter, ...corridorPts, stairsCenter];
+        routeTitle = `${roomTitle} → Вахта (1 эт.)`;
+        steps.push(...buildTurnSteps(state.floor, roomGeom.seg, stairsGeom.seg, roomTitle, stairsGeom.label));
+        steps.push(state.floor === 6
+          ? 'Спуститесь по Лестнице 1 на 5 этаж, перейдите к Лестнице 3 (или Лифту 2) и спуститесь на 1 этаж к вахте.'
+          : 'Спуститесь по Лестнице 3 или на Лифте 2 на 1 этаж — вахта с ключами сразу рядом.');
+      }
+
+      const walkSeconds = (calcPathPixels(fullPts) * 0.09) / 0.75;
+      const floorsDiff = state.floor - 1;
+      let stairsTimeText = null, liftTimeText = null;
+
+      if (mode === 'stairs_to_room') {
+        stairsTimeText = formatTime(walkSeconds);
+      } else {
+        const secPerFloorStairs = mode === 'key_to_room' ? 60 : 40;
+        const transfer5to6 = state.floor === 6 ? 75 : 0;
+        const totalStairsSec = walkSeconds + floorsDiff * secPerFloorStairs + transfer5to6;
+        const liftFloors = state.floor === 6 ? 4 : floorsDiff;
+        const lastFlight6th = state.floor === 6 ? secPerFloorStairs : 0;
+        const totalLiftSec = walkSeconds + 25 + 15 + liftFloors * 6 + transfer5to6 + lastFlight6th;
+        stairsTimeText = formatTime(totalStairsSec);
+        liftTimeText = formatTime(totalLiftSec);
+      }
+
+      state.selectedRoomId = roomId;
+      state.selectedStairs = null;
+      state.activeRoute = { floor: state.floor, points: fullPts, title: routeTitle, stairsTimeText, liftTimeText, steps };
+
+      renderRouteOutput();
+      renderMap();
+      renderPanel();
+    }
+
+    function renderRouteOutput() {
+      const r = state.activeRoute;
+      if (!r || r.floor !== state.floor) { routeOutputEl.innerHTML = ''; return; }
+
+      const timesHtml = r.liftTimeText
+        ? `
+          <div class="route-times">
+            <div class="time-box">
+              <span class="time-box-label">По лестнице</span>
+              <span class="time-box-val">${r.stairsTimeText}</span>
+            </div>
+            <div class="time-box">
+              <span class="time-box-label">На лифте*</span>
+              <span class="time-box-val">${r.liftTimeText}</span>
+            </div>
+          </div>
+          <div class="time-note">* Лифт — при условии, что кабина приезжает сразу (учтён медленный шаг до лифта и после него).</div>
+        `
+        : `
+          <div class="route-times single">
+            <div class="time-box">
+              <span class="time-box-label">Пешком по этажу</span>
+              <span class="time-box-val">${r.stairsTimeText}</span>
+            </div>
+          </div>
+        `;
+
+      routeOutputEl.innerHTML = `
+        <div class="route-summary">
+          <div class="route-meta">${escapeHtml(r.title)}</div>
+          ${timesHtml}
+          <ol class="route-steps">
+            ${r.steps.map((st, idx) => `<li><span class="step-num">${idx + 1}</span><span>${escapeHtml(st)}</span></li>`).join('')}
+          </ol>
+        </div>
+      `;
+    }
+
+    function renderFloors() {
+      floorTabsEl.innerHTML = FLOORS.map(f => `
+        <button class="floor-tab ${state.floor === f ? 'active' : ''}" data-floor="${f}">${f} этаж</button>
+      `).join('');
+
+      floorTabsEl.querySelectorAll('.floor-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = Number(btn.dataset.floor);
+          if (next !== state.floor) {
+            state.floor = next;
+            state.selectedRoomId = null;
+            state.selectedStairs = null;
+            state.activeRoute = null;
+            renderFloors();
+            renderRouteControls();
+            renderRouteOutput();
+            renderMap();
+            renderPanel();
+            resetView();
+          }
+        });
+      });
+
+      const list = Object.values(state.rooms[state.floor]);
+      const filled = list.filter(r => r.roomNumber || r.name).length;
+      mapTitleEl.textContent = `Схема ${state.floor} этажа`;
+      floorStatusEl.textContent = state.floor === 6
+        ? `Отдельная схема · обозначено ${filled} помещений`
+        : `Типовая схема (2–5 этажи) · обозначено ${filled} помещений`;
+    }
+
+    function renderMap() {
+      const tpl = getTemplate(state.floor);
+      const floorRooms = state.rooms[state.floor];
+
+      const corridors = tpl.corridors.map(c =>
+        `<rect class="corridor" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" />`
+      ).join('');
+
+      const stairs = tpl.stairs.map(s => {
+        const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+        const isSel = state.selectedStairs && state.selectedStairs.id === s.id;
+        return `
+          <g class="stairs-group" data-stairs-id="${s.id}">
+            <rect class="stairs-area ${s.isKeyStairs ? 'key-stairs' : ''} ${isSel ? 'selected-stairs' : ''}" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" />
+            <text class="stairs-label" x="${cx}" y="${s.sub ? cy - 7 : cy}">${s.label}</text>
+            ${s.sub ? `<text class="stairs-sub" x="${cx}" y="${cy + 9}">${s.sub}</text>` : ''}
+          </g>
+        `;
+      }).join('');
+
+      const lifts = (tpl.lifts || []).map(l => `
+        <g>
+          <rect class="lift-area" x="${l.x}" y="${l.y}" width="${l.w}" height="${l.h}" rx="3" />
+          <text class="lift-label" x="${l.x + l.w / 2}" y="${l.y + l.h / 2}">${l.label}</text>
+        </g>
+      `).join('');
+
+      const rooms = tpl.rooms.map(r => {
+        const id = `f${state.floor}_${r.id}`;
+        const data = floorRooms[id];
+        const color = (ROOM_TYPES[data.type] || ROOM_TYPES.unknown).color;
+        const isSelected = state.selectedRoomId === id;
+        const fillStyle = isSelected ? '' : `style="fill:${color}"`;
+        const label = data.roomNumber ? data.roomNumber : (data.type === 'restroom' ? 'WC' : '');
+        return `
+          <g class="room-group" data-id="${id}">
+            <rect class="room-poly ${isSelected ? 'selected' : ''}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" ${fillStyle} />
+            ${label ? `<text class="room-label" x="${r.x + r.w / 2}" y="${r.y + r.h / 2}">${escapeHtml(label)}</text>` : ''}
+          </g>
+        `;
+      }).join('');
+
+      let routeSvg = '';
+      if (state.activeRoute && state.activeRoute.floor === state.floor && state.activeRoute.points.length >= 2) {
+        const ptsStr = state.activeRoute.points.map(p => `${p[0]},${p[1]}`).join(' ');
+        const startPt = state.activeRoute.points[0];
+        const endPt = state.activeRoute.points[state.activeRoute.points.length - 1];
+        routeSvg = `
+          <polyline class="route-line" points="${ptsStr}" />
+          <circle class="route-point-start" cx="${startPt[0]}" cy="${startPt[1]}" r="7" />
+          <circle class="route-point-end" cx="${endPt[0]}" cy="${endPt[1]}" r="7" />
+        `;
+      }
+
+      mapViewportEl.innerHTML = `
+        <svg viewBox="${tpl.viewBox}" preserveAspectRatio="xMidYMid meet">
+          <path class="wall-outer" d="${tpl.outerPath}" />
+          ${corridors}${stairs}${lifts}${rooms}${routeSvg}
+        </svg>
+      `;
+
+      mapViewportEl.querySelectorAll('.room-group').forEach(g => {
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.selectedStairs = null;
+          state.selectedRoomId = g.dataset.id;
+          renderRouteControls();
+          renderMap();
+          renderPanel();
+        });
+      });
+
+      mapViewportEl.querySelectorAll('.stairs-group').forEach(g => {
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const st = tpl.stairs.find(x => x.id === g.dataset.stairsId);
+          state.selectedRoomId = null;
+          state.selectedStairs = st || null;
+          if (st) routeStairsSelect.value = st.id;
+          renderMap();
+          renderPanel();
+        });
+      });
+    }
+
+    function renderPanel() {
+      if (state.selectedStairs) {
+        const st = state.selectedStairs;
+        panelTitleEl.textContent = st.label;
+        panelContentEl.innerHTML = st.isKeyStairs
+          ? `
+            <span class="chip">${state.floor} этаж · Правое крыло</span>
+            <div>
+              <div class="field-label">Вахта с ключами</div>
+              <div>Находится на <strong>1 этаже</strong>, сразу рядом с Лестницей 3 и Лифтом 2.</div>
+            </div>
+          `
+          : `
+            <span class="chip">${state.floor} этаж</span>
+            <div class="empty-note">Лестничный пролёт корпуса ГУК-3. Выберите аудиторию в блоке выше, чтобы построить маршрут от этой лестницы.</div>
+          `;
+        return;
+      }
+
+      if (!state.selectedRoomId) {
+        panelTitleEl.textContent = 'Выберите помещение';
+        panelContentEl.innerHTML = `
+          <div class="empty-note">
+            Нажмите на любую аудиторию на схеме ${state.floor}-го этажа, чтобы посмотреть сведения или построить маршрут.
+          </div>
+        `;
+        return;
+      }
+
+      const room = state.rooms[state.floor][state.selectedRoomId];
+      const typeInfo = ROOM_TYPES[room.type] || ROOM_TYPES.unknown;
+      const hasInfo = Boolean(room.roomNumber || room.name || room.type !== 'unknown' || room.note);
+
+      panelTitleEl.textContent = room.roomNumber ? `Аудитория ${room.roomNumber}` : (room.name || 'Помещение не обозначено');
+
+      if (!hasInfo) {
+        panelContentEl.innerHTML = `
+          <span class="chip">${state.floor} этаж</span>
+          <div class="empty-note">Служебное или неиспользуемое помещение.</div>
+        `;
+      } else {
+        panelContentEl.innerHTML = `
+          <span class="chip">${state.floor} этаж · ${typeInfo.label}</span>
+          ${room.name ? `<div><div class="field-label">Название</div><div>${escapeHtml(room.name)}</div></div>` : ''}
+          ${room.note ? `<div><div class="field-label">Ориентир</div><div>${escapeHtml(room.note)}</div></div>` : ''}
+          <div class="route-actions-row" style="margin-top:4px;">
+            <button id="quickFromKeyBtn" class="btn btn-blue" style="flex:1;font-size:12px;">От вахты сюда</button>
+            <button id="quickToKeyBtn" class="btn" style="flex:1;font-size:12px;">Отсюда до вахты</button>
+          </div>
+        `;
+
+        document.getElementById('quickFromKeyBtn').addEventListener('click', () => {
+          routeModeSelect.value = 'key_to_room';
+          renderRouteControls();
+          routeRoomSelect.value = room.id;
+          buildRoute();
+        });
+
+        document.getElementById('quickToKeyBtn').addEventListener('click', () => {
+          routeModeSelect.value = 'room_to_key';
+          renderRouteControls();
+          routeRoomSelect.value = room.id;
+          buildRoute();
+        });
+      }
+    }
+
+    function focusKeyStairs() {
+      if (state.floor === 6) state.floor = 2;
+      state.selectedRoomId = null;
+      state.selectedStairs = TEMPLATE_2_5.stairs.find(s => s.isKeyStairs);
+      renderFloors();
+      renderRouteControls();
+      renderMap();
+      renderPanel();
+    }
+
+    showKeyStairsBtn.addEventListener('click', focusKeyStairs);
+    routeModeSelect.addEventListener('change', renderRouteControls);
+    buildRouteBtn.addEventListener('click', buildRoute);
+    clearRouteBtn.addEventListener('click', () => { state.activeRoute = null; renderRouteOutput(); renderMap(); });
+
+    function updateSearch() {
+      const q = searchInputEl.value.trim().toLowerCase();
+      searchClearEl.style.display = q ? 'block' : 'none';
+      if (!q) { searchResultsEl.classList.remove('open'); return; }
+
+      const itemsHtml = [];
+      if ('вахта ключи получить ключ 3 лестница'.includes(q) || q.includes('вахт') || q.includes('ключ')) {
+        itemsHtml.push(`
+          <div class="search-item" data-special="keydesk">
+            <div>
+              <div class="search-item-title">Вахта с ключами</div>
+              <div class="search-item-sub">1 этаж, рядом с Лестницей 3</div>
+            </div>
+            <span class="search-badge">1 этаж</span>
+          </div>
+        `);
+      }
+
+      const found = [];
+      FLOORS.forEach(f => {
+        Object.values(state.rooms[f]).forEach(r => {
+          const typeLabel = (ROOM_TYPES[r.type] || ROOM_TYPES.unknown).label.toLowerCase();
+          const text = `${r.roomNumber || ''} ${r.name || ''} ${typeLabel} ${r.note || ''}`.toLowerCase();
+          if ((r.roomNumber || r.name) && text.includes(q)) found.push(r);
+        });
+      });
+
+      found.slice(0, 12).forEach(r => {
+        itemsHtml.push(`
+          <div class="search-item" data-floor="${r.floor}" data-id="${r.id}">
+            <div>
+              <div class="search-item-title">${escapeHtml(r.roomNumber ? 'Ауд. ' + r.roomNumber : r.name)}</div>
+              ${r.roomNumber && r.name ? `<div class="search-item-sub">${escapeHtml(r.name)}</div>` : ''}
+            </div>
+            <span class="search-badge">${r.floor} этаж</span>
+          </div>
+        `);
+      });
+
+      if (!itemsHtml.length) {
+        searchResultsEl.innerHTML = `<div class="search-empty">Помещение «${escapeHtml(searchInputEl.value.trim())}» не найдено.</div>`;
+      } else {
+        searchResultsEl.innerHTML = itemsHtml.join('');
+        searchResultsEl.querySelectorAll('.search-item').forEach(el => {
+          el.addEventListener('click', () => {
+            searchResultsEl.classList.remove('open');
+            if (el.dataset.special === 'keydesk') { focusKeyStairs(); return; }
+            state.floor = Number(el.dataset.floor);
+            state.selectedStairs = null;
+            state.selectedRoomId = el.dataset.id;
+            state.activeRoute = null;
+            renderFloors();
+            renderRouteControls();
+            renderRouteOutput();
+            renderMap();
+            renderPanel();
+          });
+        });
+      }
+      searchResultsEl.classList.add('open');
+    }
+
+    searchInputEl.addEventListener('input', updateSearch);
+    searchClearEl.addEventListener('click', () => { searchInputEl.value = ''; updateSearch(); });
+    document.addEventListener('click', e => { if (!e.target.closest('.search-box')) searchResultsEl.classList.remove('open'); });
+
+    function applyTransform() {
+      const { x, y, scale } = state.transform;
+      mapViewportEl.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    }
+    function resetView() { state.transform = { x: 0, y: 0, scale: 1 }; applyTransform(); }
+    function zoomBy(factor) {
+      const rect = mapStageEl.getBoundingClientRect();
+      const cx = rect.width / 2, cy = rect.height / 2;
+      const next = Math.min(3.5, Math.max(0.7, state.transform.scale * factor));
+      const r = next / state.transform.scale;
+      state.transform.x = cx - (cx - state.transform.x) * r;
+      state.transform.y = cy - (cy - state.transform.y) * r;
+      state.transform.scale = next;
+      applyTransform();
+    }
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => zoomBy(1.2));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => zoomBy(0.83));
+    document.getElementById('resetViewBtn').addEventListener('click', resetView);
+
+    let drag = false, sx = 0, sy = 0;
+    mapStageEl.addEventListener('pointerdown', e => { drag = true; sx = e.clientX - state.transform.x; sy = e.clientY - state.transform.y; });
+    window.addEventListener('pointermove', e => { if (!drag) return; state.transform.x = e.clientX - sx; state.transform.y = e.clientY - sy; applyTransform(); });
+    window.addEventListener('pointerup', () => { drag = false; });
+
+    renderLegend();
+    renderFloors();
+    renderRouteControls();
+    renderMap();
+    renderPanel();
+  </script>
+</body>
+</html>
